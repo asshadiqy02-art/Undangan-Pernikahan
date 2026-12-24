@@ -1,10 +1,10 @@
+<!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Wedding of Miftah &amp; Raisya</title>
+  <title>The Wedding of Miftah &amp; Raisa</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -20,20 +20,20 @@
         extend: {
           colors: {
             blush: {
-              50: '#FDFBF9',
-              100: '#FBF3F2',
-              200: '#F5E5E2',
-              500: '#D99B9B',
-              700: '#A65B62',
-              800: '#7A3D44',
-              900: '#5C282F',
+              50: '#FDF6F5',
+              100: '#F9EAE8',
+              200: '#F1D4D0',
+              500: '#D49A9A',
+              700: '#9E5B62',
+              800: '#7C434A',
+              900: '#5C2F35',
             },
             champagne: {
+              300: '#E5CFA0',
               400: '#D4AF37',
               500: '#C5A059',
-              600: '#B08D3D',
+              600: '#A47F38',
             },
-            ivory: '#F9F6F0',
           },
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
@@ -45,26 +45,16 @@
   </script>
 
   <style>
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #FDFBF9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #F5E5E2;
-      border-radius: 999px;
-    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #FDF6F5; }
+    ::-webkit-scrollbar-thumb { background: #F1D4D0; border-radius: 999px; }
 
     .reveal {
       opacity: 0;
       transform: translateY(20px);
       transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.active { opacity: 1; transform: translateY(0); }
 
     #cover-overlay {
       transition: transform 1s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.8s ease;
@@ -77,40 +67,38 @@
 
     @keyframes pulseGlow {
       0%, 100% { opacity: 0.3; }
-      50% { opacity: 0.6; }
+      50% { opacity: 0.55; }
     }
-    .animate-glow {
-      animation: pulseGlow 4s ease-in-out infinite;
-    }
+    .animate-glow { animation: pulseGlow 4s ease-in-out infinite; }
   </style>
 </head>
-<body class="bg-blush-50 text-blush-900 font-sans antialiased overflow-hidden" id="body-root">
+<body class="bg-blush-50 text-blush-900 font-sans antialiased overflow-hidden text-center" id="body-root">
 
   <!-- COVER OVERLAY -->
   <div
     id="cover-overlay"
-    class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-blush-900 text-ivory px-6 text-center"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-blush-900 text-blush-50 px-6 text-center"
   >
-    <div class="relative z-10 max-w-sm w-full border border-champagne-400/30 rounded-3xl p-8 bg-blush-950/70 backdrop-blur-lg shadow-2xl">
-      <p class="tracking-[0.25em] text-xs text-champagne-400 font-medium mb-4">THE WEDDING OF</p>
-      
+    <div class="relative z-10 max-w-md w-full border border-champagne-400/35 rounded-3xl p-8 bg-blush-900/80 backdrop-blur-lg shadow-2xl">
+      <p class="tracking-[0.25em] text-sm text-champagne-300 font-medium mb-4">THE WEDDING OF</p>
+
       <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white mb-2">
-        Miftah &amp; Raisya
+        Miftah &amp; Raisa
       </h1>
-      <p class="text-xs text-blush-200 mb-8 tracking-widest uppercase">
+      <p class="text-sm text-blush-200 mb-8 tracking-widest uppercase">
         Kamis, 21 Januari 2027
       </p>
 
-      <div class="mb-8 p-3.5 rounded-2xl bg-white/5 border border-white/10">
-        <p class="text-[11px] text-blush-200 mb-1">Kepada Yth.</p>
-        <p id="guest-name" class="font-semibold text-sm text-champagne-300 truncate">
+      <div class="mb-8 p-4 rounded-2xl bg-blush-50/10 border border-blush-200/20">
+        <p class="text-xs text-blush-200 mb-1">Kepada Yth.</p>
+        <p id="guest-name" class="font-semibold text-base text-champagne-300 truncate">
           Tamu Undangan
         </p>
       </div>
 
       <button
         id="btn-open"
-        class="w-full py-3.5 rounded-2xl bg-champagne-400 text-blush-950 font-bold text-sm tracking-wide shadow-lg hover:bg-champagne-500 active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2"
+        class="w-full py-3.5 rounded-2xl bg-champagne-400 text-blush-900 font-bold text-sm tracking-wide shadow-lg hover:bg-champagne-500 active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2"
       >
         <i data-lucide="mail-open" class="w-4 h-4"></i>
         Buka Undangan
@@ -121,7 +109,7 @@
   <!-- TOMBOL AUDIO -->
   <button
     id="music-toggle"
-    class="fixed top-4 right-4 z-40 w-10 h-10 rounded-full bg-blush-900/80 text-champagne-400 border border-champagne-400/30 shadow-md flex items-center justify-center backdrop-blur-md hover:bg-blush-800 transition-all cursor-pointer"
+    class="fixed top-4 right-4 z-40 w-11 h-11 rounded-full bg-blush-900/90 text-champagne-300 border border-champagne-400/40 shadow-md flex items-center justify-center backdrop-blur-md hover:bg-blush-800 transition-all cursor-pointer"
   >
     <i id="music-icon" data-lucide="music" class="w-4 h-4"></i>
   </button>
@@ -129,274 +117,31 @@
   <!-- TOAST -->
   <div
     id="toast"
-    class="fixed top-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-blush-900 text-ivory text-xs font-medium shadow-lg border border-champagne-400/30 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2"
+    class="fixed top-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-2.5 rounded-full bg-blush-900 text-blush-50 text-sm font-medium shadow-lg border border-champagne-400/40 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2"
   >
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-champagne-400"></i>
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-champagne-300"></i>
     <span id="toast-message">Disalin!</span>
   </div>
 
   <!-- KONTEN -->
-  <main class="relative pb-24">
-    <!-- HERO SECTION -->
+  <main class="relative pb-24 text-center">
+    <!-- HERO -->
     <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center px-5 py-16 text-center">
-      <div class="w-64 h-64 rounded-full bg-blush-400/10 blur-3xl absolute -top-10 -left-10 animate-glow pointer-events-none"></div>
-      <div class="w-64 h-64 rounded-full bg-champagne-500/10 blur-3xl absolute bottom-10 -right-10 animate-glow pointer-events-none"></div>
+      <div class="w-64 h-64 rounded-full bg-blush-200/60 blur-3xl absolute -top-10 -left-10 animate-glow pointer-events-none"></div>
+      <div class="w-64 h-64 rounded-full bg-champagne-400/20 blur-3xl absolute bottom-10 -right-10 animate-glow pointer-events-none"></div>
 
       <div class="relative z-10 max-w-lg mx-auto reveal active">
-        <p class="tracking-[0.3em] text-[11px] font-semibold text-blush-700 mb-4 uppercase">
+        <p class="tracking-[0.3em] text-xs font-semibold text-blush-700 mb-4 uppercase">
           Akad Nikah
         </p>
 
-        <h2 class="font-display text-5xl sm:text-6xl font-extrabold text-blush-950 tracking-tight leading-none mb-3">
-          Miftah <span class="text-blush-700">&amp;</span> Raisya
+        <h2 class="font-display text-5xl sm:text-6xl font-extrabold text-blush-900 tracking-tight leading-none mb-3">
+          Miftah <span class="text-champagne-600">&amp;</span> Raisa
         </h2>
-        <p class="text-sm font-medium text-blush-700 mb-8">
+        <p class="text-base font-medium text-blush-800 mb-8">
           Kamis, 21 Januari 2027
         </p>
 
-        <!-- COUNTDOWN -->
-        <div class="grid grid-cols-4 gap-2 mb-10">
-          <div class="bg-white/80 backdrop-blur-sm border border-blush-200/80 rounded-2xl p-3 shadow-sm">
-            <span id="cd-days" class="block font-display text-2xl font-bold text-blush-900">00</span>
-            <span class="text-[10px] uppercase font-semibold text-blush-500">Hari</span>
-          </div>
-          <div class="bg-white/80 backdrop-blur-sm border border-blush-200/80 rounded-2xl p-3 shadow-sm">
-            <span id="cd-hours" class="block font-display text-2xl font-bold text-blush-900">00</span>
-            <span class="text-[10px] uppercase font-semibold text-blush-500">Jam</span>
-          </div>
-          <div class="bg-white/80 backdrop-blur-sm border border-blush-200/80 rounded-2xl p-3 shadow-sm">
-            <span id="cd-minutes" class="block font-display text-2xl font-bold text-blush-900">00</span>
-            <span class="text-[10px] uppercase font-semibold text-blush-500">Menit</span>
-          </div>
-          <div class="bg-white/80 backdrop-blur-sm border border-blush-200/80 rounded-2xl p-3 shadow-sm">
-            <span id="cd-seconds" class="block font-display text-2xl font-bold text-blush-900">00</span>
-            <span class="text-[10px] uppercase font-semibold text-blush-500">Detik</span>
-          </div>
-        </div>
-
-        <a href="#mempelai" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-blush-900 text-ivory text-xs font-semibold hover:bg-blush-800 transition-colors">
-          Lihat Detail
-          <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
-        </a>
-      </div>
-    </section>
-
-    <!-- MEMPELAI -->
-    <section id="mempelai" class="py-16 px-5">
-      <div class="max-w-2xl mx-auto space-y-6">
-        <div class="reveal bg-white border border-blush-200/80 rounded-3xl p-6 shadow-sm">
-          <span class="inline-block px-3 py-1 rounded-full bg-blush-100 text-blush-800 text-[10px] font-bold uppercase tracking-wider mb-3">Mempelai Pria</span>
-          <h3 class="font-display text-2xl font-bold text-blush-950">M. Miftah Asshadiqy, S.Pd</h3>
-          <p class="text-xs text-gray-500 mt-1">Putra dari Bpk. Rahmat Fadilah, S.Pd, MM &amp; Ibu Latifah</p>
-        </div>
-
-        <div class="reveal flex justify-center">
-          <span class="w-8 h-8 rounded-full bg-champagne-500/20 text-champagne-600 flex items-center justify-center font-display font-bold text-sm">&amp;</span>
-        </div>
-
-        <div class="reveal bg-white border border-blush-200/80 rounded-3xl p-6 shadow-sm">
-          <span class="inline-block px-3 py-1 rounded-full bg-blush-100 text-blush-800 text-[10px] font-bold uppercase tracking-wider mb-3">Mempelai Wanita</span>
-          <h3 class="font-display text-2xl font-bold text-blush-950">Raisya Dewi Nur Fitri, S.A.P</h3>
-          <p class="text-xs text-gray-500 mt-1">Putri dari Bpk. Muhammad Syahid, S.Pi, MP &amp; Ibu Lianida Agustina, AMK</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACARA -->
-    <section id="acara" class="py-16 px-5">
-      <div class="max-w-xl mx-auto reveal bg-gradient-to-br from-blush-900 to-blush-950 text-ivory rounded-3xl p-8 shadow-xl border border-champagne-400/20">
-        <span class="text-xs text-champagne-400 font-semibold tracking-widest uppercase block mb-2">Akad Nikah</span>
-        <h3 class="font-display text-2xl font-bold text-white mb-6">Waktu &amp; Tempat</h3>
-
-        <div class="space-y-4 text-sm">
-          <div class="flex items-start gap-3">
-            <i data-lucide="calendar" class="w-5 h-5 text-champagne-400 shrink-0 mt-0.5"></i>
-            <div>
-              <p class="font-semibold text-white">Kamis, 21 Januari 2027</p>
-              <p class="text-xs text-blush-200">09.00 WITA – Selesai</p>
-            </div>
-          </div>
-
-          <div class="flex items-start gap-3">
-            <i data-lucide="map-pin" class="w-5 h-5 text-champagne-400 shrink-0 mt-0.5"></i>
-            <div>
-              <p class="font-semibold text-white">Mesjid Haji Harmadji Baitul Muttaqin</p>
-              <p class="text-xs text-blush-200">Sungai Besar, Banjarbaru Selatan</p>
-            </div>
-          </div>
-        </div>
-
-        <a
-          href="https://maps.app.goo.gl/mnkyzogzqrk6TmhW6?g_st=iw"
-          target="_blank"
-          class="mt-8 w-full py-3.5 rounded-2xl bg-champagne-400 text-blush-950 font-bold text-xs tracking-wide hover:bg-champagne-500 transition-colors flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <i data-lucide="map-pin" class="w-4 h-4"></i>
-          Buka Google Maps
-        </a>
-      </div>
-    </section>
-
-    <!-- KEPERLUAN / AMPLOP & QRIS -->
-    <section id="gift" class="py-16 px-5">
-      <div class="max-w-xl mx-auto">
-        <div class="reveal text-center mb-8">
-          <h3 class="font-display text-2xl font-bold text-blush-950">Tanda Kasih</h3>
-          <p class="text-xs text-gray-500 mt-1">Doa restu Pian sudah cukup bagi kami.</p>
-        </div>
-
-        <div class="grid gap-4 reveal">
-          <!-- BCA Miftah -->
-          <div class="bg-white border border-blush-200/80 rounded-2xl p-5 shadow-sm flex items-center justify-between">
-            <div>
-              <span class="text-xs font-bold text-blush-800 block">BCA</span>
-              <p class="font-mono text-sm font-bold text-blush-950 mt-0.5">7896057994</p>
-              <p class="text-[11px] text-gray-500">a.n M MIFTAH ASSHADIQY</p>
-            </div>
-            <button
-              onclick="copyText('7896057994')"
-              class="px-4 py-2 rounded-xl bg-blush-50 text-blush-700 text-xs font-semibold hover:bg-blush-100 transition-colors cursor-pointer"
-            >
-              Salin
-            </button>
-          </div>
-
-          <!-- BCA Raisya -->
-          <div class="bg-white border border-blush-200/80 rounded-2xl p-5 shadow-sm flex items-center justify-between">
-            <div>
-              <span class="text-xs font-bold text-blush-800 block">BCA</span>
-              <p class="font-mono text-sm font-bold text-blush-950 mt-0.5">7895691313</p>
-              <p class="text-[11px] text-gray-500">a.n RAISYA DEWI NUR FITRI</p>
-            </div>
-            <button
-              onclick="copyText('7895691313')"
-              class="px-4 py-2 rounded-xl bg-blush-50 text-blush-700 text-xs font-semibold hover:bg-blush-100 transition-colors cursor-pointer"
-            >
-              Salin
-            </button>
-          </div>
-
-          <!-- QRIS -->
-          <div class="bg-white border border-blush-200/80 rounded-2xl p-6 shadow-sm text-center">
-            <span class="text-xs font-bold text-blush-800 block mb-3">QRIS GoPay Merchant</span>
-            <img src="URL_FOTO_QRIS_DISINI" alt="QRIS" class="w-44 mx-auto rounded-xl border border-gray-100 shadow-inner" />
-            <p class="text-[10px] text-gray-400 mt-2">Scan pakai e-wallet apa saja</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- RSVP -->
-    <section id="rsvp" class="py-16 px-5">
-      <div class="max-w-xl mx-auto reveal bg-white border border-blush-200/80 rounded-3xl p-6 sm:p-8 shadow-sm">
-        <h3 class="font-display text-xl font-bold text-blush-950 mb-1">Konfirmasi Kehadiran</h3>
-        <p class="text-xs text-gray-500 mb-6">Tinggalkan ucapan buat mempelai.</p>
-
-        <form id="rsvp-form" class="space-y-4">
-          <div>
-            <label class="block text-[11px] font-semibold text-blush-800 mb-1">Nama</label>
-            <input type="text" id="name" required placeholder="Nama Pian" class="w-full px-3 py-2.5 rounded-xl border border-blush-200 text-xs focus:outline-none focus:border-blush-500" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-blush-800 mb-1">Ucapan</label>
-            <textarea id="comment" rows="3" required placeholder="Tuliskan doa..." class="w-full px-3 py-2.5 rounded-xl border border-blush-200 text-xs focus:outline-none focus:border-blush-500"></textarea>
-          </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-blush-900 text-ivory text-xs font-semibold hover:bg-blush-800 transition-colors cursor-pointer">
-            Kirim Ucapan
-          </button>
-        </form>
-
-        <div id="comments-list" class="mt-8 space-y-3"></div>
-      </div>
-    </section>
-  </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <script>
-    lucide.createIcons();
-
-    // URL Param
-    const params = new URLSearchParams(window.location.search);
-    const to = params.get('to');
-    if (to) document.getElementById('guest-name').textContent = to;
-
-    // Music
-    let isPlaying = false, synth, loop;
-    async function toggleMusic() {
-      if (!synth) {
-        await Tone.start();
-        synth = new Tone.PolySynth().toDestination();
-        synth.volume.value = -12;
-        loop = new Tone.Loop(t => {
-          synth.triggerAttackRelease(['C4', 'E4', 'G4'], '2n', t);
-        }, '1m').start(0);
-      }
-      if (isPlaying) {
-        Tone.Transport.pause();
-        isPlaying = false;
-        document.getElementById('music-icon').setAttribute('data-lucide', 'music');
-      } else {
-        await Tone.start();
-        Tone.Transport.start();
-        isPlaying = true;
-        document.getElementById('music-icon').setAttribute('data-lucide', 'pause');
-      }
-      lucide.createIcons();
-    }
-    document.getElementById('music-toggle').addEventListener('click', toggleMusic);
-    document.getElementById('btn-open').addEventListener('click', () => {
-      document.getElementById('cover-overlay').classList.add('opened');
-      document.getElementById('body-root').classList.remove('overflow-hidden');
-      toggleMusic();
-    });
-
-    // Countdown 20 Jan 2027
-    const target = new Date('2027-01-21T09:00:00+08:00');
-    function updateCD() {
-      const now = new Date();
-      const diff = Math.max(0, target - now);
-      const d = Math.floor(diff / (1000*60*60*24));
-      const h = Math.floor((diff / (1000*60*60)) % 24);
-      const m = Math.floor((diff / 1000/60) % 60);
-      const s = Math.floor((diff / 1000) % 60);
-      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
-      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
-      document.getElementById('cd-minutes').textContent = String(m).padStart(2, '0');
-      document.getElementById('cd-seconds').textContent = String(s).padStart(2, '0');
-    }
-    setInterval(updateCD, 1000);
-    updateCD();
-
-    // Copy
-    function copyText(txt) {
-      navigator.clipboard.writeText(txt);
-      const toast = document.getElementById('toast');
-      toast.classList.remove('opacity-0', 'pointer-events-none');
-      setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 2000);
-    }
-
-    // RSVP
-    const store = [];
-    document.getElementById('rsvp-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('name').value;
-      const comment = document.getElementById('comment').value;
-      const list = document.getElementById('comments-list');
-      const item = document.createElement('div');
-      item.className = 'p-3 rounded-xl bg-gray-50 text-xs border border-gray-100';
-      item.innerHTML = `<strong class="text-blush-950">${name}</strong><p class="text-gray-600 mt-0.5">${comment}</p>`;
-      list.prepend(item);
-      e.target.reset();
-      if(typeof confetti === 'function') confetti({ particleCount: 30, spread: 60 });
-    });
-
-    // Reveal
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if(entry.isIntersecting) entry.target.classList.add('active');
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  </script>
-</body>
-</html>
+        <div class="grid grid-cols-4 gap-2.5 mb-10">
+          <div class="bg-blush-100/90 border border-blush-200 rounded-2xl p-3.5 shadow-sm">
+            <span id
