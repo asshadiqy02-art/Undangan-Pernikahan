@@ -432,6 +432,33 @@
 
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+
+    function forceTop() {
+      const html = document.documentElement;
+      const prevBehavior = html.style.scrollBehavior;
+      html.style.scrollBehavior = 'auto';
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      html.scrollTop = 0;
+      document.body.scrollTop = 0;
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        html.scrollTop = 0;
+        document.body.scrollTop = 0;
+        html.style.scrollBehavior = prevBehavior;
+      });
+    }
+
+    forceTop();
+    window.addEventListener('DOMContentLoaded', forceTop);
+    window.addEventListener('load', () => setTimeout(forceTop, 100));
+    window.addEventListener('pageshow', forceTop);
+
     if (typeof lucide !== 'undefined') lucide.createIcons();
 
     const params = new URLSearchParams(window.location.search);
@@ -595,8 +622,10 @@
     });
 
     document.getElementById('btn-open').addEventListener('click', async () => {
+      forceTop();
       document.getElementById('cover-overlay').classList.add('opened');
       document.getElementById('body-root').classList.remove('overflow-hidden');
+      setTimeout(forceTop, 350);
       try {
         await startMusicFrom49();
       } catch (_) {}
