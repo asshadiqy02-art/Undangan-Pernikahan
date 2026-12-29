@@ -458,6 +458,15 @@
     rsvpStatusSelect?.addEventListener('change', syncPaxState);
     syncPaxState();
 
+    function showRsvpNotice(message) {
+      const msg = document.getElementById('toast-message');
+      if (msg) msg.textContent = message;
+      const toast = document.getElementById('toast');
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 2500);
+    }
+
     async function loadAttendanceSummary() {
       if (!RSVP_SCRIPT_URL || RSVP_SCRIPT_URL.startsWith('GANTI_')) return;
       try {
@@ -473,7 +482,7 @@
     rsvpForm?.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!RSVP_SCRIPT_URL || RSVP_SCRIPT_URL.startsWith('GANTI_')) {
-        copyText('URL Apps Script belum diisi');
+        showRsvpNotice('URL Apps Script belum diisi');
         return;
       }
 
@@ -495,17 +504,11 @@
           body: JSON.stringify(payload),
         });
 
-        const msg = document.getElementById('toast-message');
-        if (msg) msg.textContent = 'Konfirmasi tersimpan!';
-        const toast = document.getElementById('toast');
-        toast.classList.remove('opacity-0', 'pointer-events-none');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 2500);
-
+        showRsvpNotice('Konfirmasi tersimpan!');
         rsvpKeteranganInput.value = '';
         setTimeout(loadAttendanceSummary, 1200);
       } catch (_) {
-        copyText('Gagal mengirim, coba lagi');
+        showRsvpNotice('Gagal mengirim, coba lagi');
       } finally {
         rsvpSubmit.disabled = false;
         rsvpSubmit.textContent = 'Kirim Konfirmasi';
@@ -627,12 +630,7 @@
         document.execCommand('copy');
         ta.remove();
       }
-      const msg = document.getElementById('toast-message');
-      if (msg) msg.textContent = `Disalin: ${txt}`;
-      const toast = document.getElementById('toast');
-      toast.classList.remove('opacity-0', 'pointer-events-none');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 2000);
+      showRsvpNotice(`Disalin: ${txt}`);
     }
 
     function openLightbox(src) {
